@@ -2,16 +2,16 @@
 
 ```mermaid
 flowchart LR
-  App[Android Compose MVVM] -->|Google ID token / JWT HTTPS| API[ASP.NET Core REST]
+  App[Android Compose MVVM] -->|e-mail/senha / JWT HTTPS| API[ASP.NET Core REST]
   API --> AppLayer[Application: casos de uso e IPlanner]
   AppLayer --> Domain[Domain: entidades e regras]
   AppLayer --> Infra[Infrastructure: EF Core e adapters]
   Infra --> PG[(PostgreSQL)]
-  Infra --> Google[Google token verification]
+  Infra --> Hash[PasswordHasher do ASP.NET Core]
   App --> Maps[Google Maps app: intent de navegação]
 ```
 
-O domínio e o algoritmo permanecem independentes dos fornecedores externos. A API usa o identificador subject do Google como identidade estável e emite JWT próprio. Todos os acessos a viagens filtram simultaneamente por `UserId` e identificador da viagem.
+O domínio e o algoritmo permanecem independentes dos fornecedores externos. A API armazena senha somente como hash com salt e emite JWT próprio após cadastro/login. Todos os acessos a viagens filtram simultaneamente por `UserId` e identificador da viagem.
 
 ```mermaid
 erDiagram
@@ -32,4 +32,4 @@ O serviço de regras valida datas e compromissos, ordena compromissos por data e
 
 ## Limitações conhecidas
 
-Não há APIs oficiais de ClickBus nem credenciais de Maps/Places/hotéis. Distâncias, custos e locais mockados precisam ser substituídos por adapters reais antes de orientar viagens em produção. O OAuth Android exige configurar o OAuth client correto. Em produção, atualizar o target do .NET para LTS atual, TLS, gestão de segredo e observabilidade.
+Não há APIs oficiais de ClickBus nem credenciais de Maps/Places/hotéis. Distâncias, custos e locais mockados precisam ser substituídos por adapters reais antes de orientar viagens em produção. O login por senha depende de uma chave JWT forte. Em produção, atualizar o target do .NET para LTS atual, TLS, gestão de segredo e observabilidade.

@@ -20,12 +20,16 @@ namespace Concierge.Infrastructure.Migrations
                     Email = table.Column<string>(type: "text", nullable: false),
                     Name = table.Column<string>(type: "text", nullable: false),
                     PictureUrl = table.Column<string>(type: "text", nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    CreatedAt = table.Column<DateTime>(
+                        type: "timestamp with time zone",
+                        nullable: false
+                    ),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Preferences",
@@ -35,7 +39,7 @@ namespace Concierge.Infrastructure.Migrations
                     Budget = table.Column<decimal>(type: "numeric", nullable: true),
                     AccommodationCategory = table.Column<string>(type: "text", nullable: false),
                     TransportPreference = table.Column<string>(type: "text", nullable: false),
-                    ActivityPreferences = table.Column<string>(type: "text", nullable: false)
+                    ActivityPreferences = table.Column<string>(type: "text", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -45,8 +49,10 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Trips",
@@ -59,12 +65,20 @@ namespace Concierge.Infrastructure.Migrations
                     ArrivalDate = table.Column<DateOnly>(type: "date", nullable: false),
                     ReturnDate = table.Column<DateOnly>(type: "date", nullable: false),
                     StayDays = table.Column<int>(type: "integer", nullable: false),
-                    Budget = table.Column<decimal>(type: "numeric(12,2)", precision: 12, scale: 2, nullable: true),
+                    Budget = table.Column<decimal>(
+                        type: "numeric(12,2)",
+                        precision: 12,
+                        scale: 2,
+                        nullable: true
+                    ),
                     AccommodationPreference = table.Column<string>(type: "text", nullable: false),
                     TransportPreference = table.Column<string>(type: "text", nullable: false),
                     ActivityPreferences = table.Column<string>(type: "text", nullable: false),
                     AdditionalNeeds = table.Column<string>(type: "text", nullable: true),
-                    UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    UpdatedAt = table.Column<DateTime>(
+                        type: "timestamp with time zone",
+                        nullable: false
+                    ),
                 },
                 constraints: table =>
                 {
@@ -74,8 +88,10 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Accommodations",
@@ -85,11 +101,19 @@ namespace Concierge.Infrastructure.Migrations
                     TripId = table.Column<Guid>(type: "uuid", nullable: false),
                     Name = table.Column<string>(type: "text", nullable: false),
                     Address = table.Column<string>(type: "text", nullable: false),
-                    DistanceToCommitmentKm = table.Column<double>(type: "double precision", nullable: false),
+                    DistanceToCommitmentKm = table.Column<double>(
+                        type: "double precision",
+                        nullable: false
+                    ),
                     EstimatedTravelMinutes = table.Column<int>(type: "integer", nullable: false),
-                    EstimatedNightlyCost = table.Column<decimal>(type: "numeric(12,2)", precision: 12, scale: 2, nullable: true),
+                    EstimatedNightlyCost = table.Column<decimal>(
+                        type: "numeric(12,2)",
+                        precision: 12,
+                        scale: 2,
+                        nullable: true
+                    ),
                     Category = table.Column<string>(type: "text", nullable: false),
-                    IsDemo = table.Column<bool>(type: "boolean", nullable: false)
+                    IsDemo = table.Column<bool>(type: "boolean", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -99,8 +123,10 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.TripId,
                         principalTable: "Trips",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Commitments",
@@ -110,8 +136,11 @@ namespace Concierge.Infrastructure.Migrations
                     TripId = table.Column<Guid>(type: "uuid", nullable: false),
                     Title = table.Column<string>(type: "text", nullable: false),
                     Address = table.Column<string>(type: "text", nullable: false),
-                    StartsAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
-                    DurationMinutes = table.Column<int>(type: "integer", nullable: false)
+                    StartsAt = table.Column<DateTimeOffset>(
+                        type: "timestamp with time zone",
+                        nullable: false
+                    ),
+                    DurationMinutes = table.Column<int>(type: "integer", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -121,8 +150,10 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.TripId,
                         principalTable: "Trips",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Itineraries",
@@ -130,7 +161,10 @@ namespace Concierge.Infrastructure.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     TripId = table.Column<Guid>(type: "uuid", nullable: false),
-                    GeneratedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    GeneratedAt = table.Column<DateTime>(
+                        type: "timestamp with time zone",
+                        nullable: false
+                    ),
                 },
                 constraints: table =>
                 {
@@ -140,8 +174,10 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.TripId,
                         principalTable: "Trips",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Terminals",
@@ -152,7 +188,7 @@ namespace Concierge.Infrastructure.Migrations
                     Name = table.Column<string>(type: "text", nullable: false),
                     Address = table.Column<string>(type: "text", nullable: false),
                     DistanceKm = table.Column<double>(type: "double precision", nullable: false),
-                    IsDemo = table.Column<bool>(type: "boolean", nullable: false)
+                    IsDemo = table.Column<bool>(type: "boolean", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -162,8 +198,10 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.TripId,
                         principalTable: "Trips",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Transportation",
@@ -174,10 +212,21 @@ namespace Concierge.Infrastructure.Migrations
                     Label = table.Column<string>(type: "text", nullable: false),
                     OriginTerminal = table.Column<string>(type: "text", nullable: false),
                     DestinationTerminal = table.Column<string>(type: "text", nullable: false),
-                    SuggestedDeparture = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
-                    SuggestedArrival = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
-                    EstimatedCost = table.Column<decimal>(type: "numeric(12,2)", precision: 12, scale: 2, nullable: true),
-                    IsDemo = table.Column<bool>(type: "boolean", nullable: false)
+                    SuggestedDeparture = table.Column<DateTimeOffset>(
+                        type: "timestamp with time zone",
+                        nullable: false
+                    ),
+                    SuggestedArrival = table.Column<DateTimeOffset>(
+                        type: "timestamp with time zone",
+                        nullable: false
+                    ),
+                    EstimatedCost = table.Column<decimal>(
+                        type: "numeric(12,2)",
+                        precision: 12,
+                        scale: 2,
+                        nullable: true
+                    ),
+                    IsDemo = table.Column<bool>(type: "boolean", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -187,8 +236,10 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.TripId,
                         principalTable: "Trips",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "ItineraryDays",
@@ -196,7 +247,7 @@ namespace Concierge.Infrastructure.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     ItineraryId = table.Column<Guid>(type: "uuid", nullable: false),
-                    Date = table.Column<DateOnly>(type: "date", nullable: false)
+                    Date = table.Column<DateOnly>(type: "date", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -206,8 +257,10 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.ItineraryId,
                         principalTable: "Itineraries",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Activities",
@@ -217,10 +270,16 @@ namespace Concierge.Infrastructure.Migrations
                     ItineraryDayId = table.Column<Guid>(type: "uuid", nullable: false),
                     Title = table.Column<string>(type: "text", nullable: false),
                     Description = table.Column<string>(type: "text", nullable: false),
-                    StartsAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
-                    EndsAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                    StartsAt = table.Column<DateTimeOffset>(
+                        type: "timestamp with time zone",
+                        nullable: false
+                    ),
+                    EndsAt = table.Column<DateTimeOffset>(
+                        type: "timestamp with time zone",
+                        nullable: false
+                    ),
                     Category = table.Column<string>(type: "text", nullable: false),
-                    IsDemo = table.Column<bool>(type: "boolean", nullable: false)
+                    IsDemo = table.Column<bool>(type: "boolean", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -230,94 +289,88 @@ namespace Concierge.Infrastructure.Migrations
                         column: x => x.ItineraryDayId,
                         principalTable: "ItineraryDays",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Accommodations_TripId",
                 table: "Accommodations",
-                column: "TripId");
+                column: "TripId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Activities_ItineraryDayId",
                 table: "Activities",
-                column: "ItineraryDayId");
+                column: "ItineraryDayId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Commitments_TripId",
                 table: "Commitments",
-                column: "TripId");
+                column: "TripId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Itineraries_TripId",
                 table: "Itineraries",
                 column: "TripId",
-                unique: true);
+                unique: true
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_ItineraryDays_ItineraryId",
                 table: "ItineraryDays",
-                column: "ItineraryId");
+                column: "ItineraryId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Terminals_TripId",
                 table: "Terminals",
-                column: "TripId");
+                column: "TripId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Transportation_TripId",
                 table: "Transportation",
-                column: "TripId");
+                column: "TripId"
+            );
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Trips_UserId",
-                table: "Trips",
-                column: "UserId");
+            migrationBuilder.CreateIndex(name: "IX_Trips_UserId", table: "Trips", column: "UserId");
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_Email",
-                table: "Users",
-                column: "Email");
+            migrationBuilder.CreateIndex(name: "IX_Users_Email", table: "Users", column: "Email");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_GoogleSubject",
                 table: "Users",
                 column: "GoogleSubject",
-                unique: true);
+                unique: true
+            );
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "Accommodations");
+            migrationBuilder.DropTable(name: "Accommodations");
 
-            migrationBuilder.DropTable(
-                name: "Activities");
+            migrationBuilder.DropTable(name: "Activities");
 
-            migrationBuilder.DropTable(
-                name: "Commitments");
+            migrationBuilder.DropTable(name: "Commitments");
 
-            migrationBuilder.DropTable(
-                name: "Preferences");
+            migrationBuilder.DropTable(name: "Preferences");
 
-            migrationBuilder.DropTable(
-                name: "Terminals");
+            migrationBuilder.DropTable(name: "Terminals");
 
-            migrationBuilder.DropTable(
-                name: "Transportation");
+            migrationBuilder.DropTable(name: "Transportation");
 
-            migrationBuilder.DropTable(
-                name: "ItineraryDays");
+            migrationBuilder.DropTable(name: "ItineraryDays");
 
-            migrationBuilder.DropTable(
-                name: "Itineraries");
+            migrationBuilder.DropTable(name: "Itineraries");
 
-            migrationBuilder.DropTable(
-                name: "Trips");
+            migrationBuilder.DropTable(name: "Trips");
 
-            migrationBuilder.DropTable(
-                name: "Users");
+            migrationBuilder.DropTable(name: "Users");
         }
     }
 }
