@@ -502,9 +502,7 @@ private fun greetingForTime(): String =
             Text(profile?.email ?: "Carregando perfil…")
             Text("Preferências usadas ao organizar suas próximas viagens", style = MaterialTheme.typography.titleMedium)
             Field(budget, { budget = it }, "Orçamento padrão (R$)")
-            Field(accommodation, { accommodation = it }, "Categoria de hospedagem")
             ChoiceChips("Escolha uma categoria", accommodation, listOf("Econômica", "Conforto", "Executiva")) { accommodation = it }
-            Field(transport, { transport = it }, "Transporte preferido")
             ChoiceChips("Escolha um transporte", transport, listOf("Ônibus", "Avião", "Carro")) { transport = it }
             Field(activities, { activities = it }, "Atividades de interesse")
             Button(onClick = {
@@ -600,7 +598,6 @@ private fun greetingForTime(): String =
                     else -> {
                         Text("Ajuste suas preferências", style = MaterialTheme.typography.titleMedium)
                         Field(budget, { budget = it }, "Orçamento total (R$)")
-                        Field(accommodation, { accommodation = it }, "Estilo de hospedagem")
                         ChoiceChips(
                             "Categoria de hospedagem",
                             accommodation,

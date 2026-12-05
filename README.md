@@ -31,7 +31,7 @@ As sugestões de transporte, terminal, hospedagem, distâncias e custos são dem
    Copy-Item .env.example .env
    ```
 
-3. Edite o `.env`: defina uma senha para `POSTGRES_PASSWORD` e replique-a em `ConnectionStrings__Default`, no trecho `Password=`. Troque também `JWT__SigningKey` por uma chave aleatória com pelo menos 32 bytes. Não é necessário configurar OAuth.
+3. Edite o `.env`: defina uma senha para `POSTGRES_PASSWORD` e replique-a em `ConnectionStrings__Default`, no trecho `Password=`. Troque também `JWT__SigningKey` por uma chave aleatória com pelo menos 32 bytes.
 4. Inicie os serviços:
 
    ```powershell

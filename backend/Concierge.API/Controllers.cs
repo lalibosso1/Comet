@@ -282,17 +282,39 @@ public class TripsController : ControllerBase
 		t.TransportPreference = r.TransportPreference;
 		t.ActivityPreferences = r.ActivityPreferences;
 		t.AdditionalNeeds = r.AdditionalNeeds;
-		db.Commitments.RemoveRange(t.Commitments);
-		t.Commitments = r
-			.Commitments.Select(c => new Commitment
+		var existingCommitments = t.Commitments.ToList();
+		for (var i = 0; i < r.Commitments.Count; i++)
+		{
+			var input = r.Commitments[i];
+			if (i < existingCommitments.Count)
 			{
-				TripId = t.Id,
-				Title = c.Title,
-				Address = c.Address,
-				StartsAt = c.StartsAt,
-				DurationMinutes = c.DurationMinutes,
-			})
-			.ToList();
+				var commitment = existingCommitments[i];
+				commitment.Title = input.Title;
+				commitment.Address = input.Address;
+				commitment.StartsAt = input.StartsAt;
+				commitment.DurationMinutes = input.DurationMinutes;
+				continue;
+			}
+
+			t.Commitments.Add(
+				new Commitment
+				{
+					TripId = t.Id,
+					Title = input.Title,
+					Address = input.Address,
+					StartsAt = input.StartsAt,
+					DurationMinutes = input.DurationMinutes,
+				}
+			);
+		}
+
+		if (existingCommitments.Count > r.Commitments.Count)
+		{
+			var removedCommitments = existingCommitments.Skip(r.Commitments.Count).ToList();
+			db.Commitments.RemoveRange(removedCommitments);
+			foreach (var commitment in removedCommitments)
+				t.Commitments.Remove(commitment);
+		}
 		t.UpdatedAt = DateTime.UtcNow;
 		await trips.SaveAsync(ct);
 		return Ok(Map(t));
